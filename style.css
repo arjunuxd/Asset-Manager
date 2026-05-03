@@ -1,0 +1,868 @@
+/* ============================================
+   style.css — Asset Management System
+   Dark Professional Dashboard — Responsive Fix
+   Font: DM Sans + JetBrains Mono
+   Breakpoints: 480 | 640 | 768 | 900 | 1024
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ============================================
+   CSS VARIABLES
+   ============================================ */
+:root {
+    --bg:           #080c18;
+    --bg-2:         #0d1221;
+    --surface:      #111827;
+    --surface-2:    #18243a;
+    --surface-3:    #1e2d47;
+    --glass:        rgba(255,255,255,0.04);
+    --glass-border: rgba(255,255,255,0.08);
+    --accent:       #00d4ff;
+    --accent-dim:   rgba(0,212,255,0.12);
+    --accent-glow:  rgba(0,212,255,0.25);
+    --success:      #10d98a;
+    --success-dim:  rgba(16,217,138,0.12);
+    --warning:      #f59e0b;
+    --warning-dim:  rgba(245,158,11,0.12);
+    --danger:       #ff4d6a;
+    --danger-dim:   rgba(255,77,106,0.12);
+    --text:         #e2e8f4;
+    --text-2:       #8494b0;
+    --text-3:       #3d4f6e;
+    --border:       rgba(255,255,255,0.07);
+    --radius:       12px;
+    --radius-lg:    16px;
+    --radius-sm:    8px;
+    --shadow:       0 8px 32px rgba(0,0,0,0.5);
+    --nav-h:        62px;
+}
+
+/* ============================================
+   RESET & BASE
+   ============================================ */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+    /* Subtle grid + top glow */
+    background-image:
+        radial-gradient(ellipse 80% 40% at 50% -10%, rgba(0,212,255,0.07), transparent),
+        linear-gradient(rgba(0,212,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,212,255,0.025) 1px, transparent 1px);
+    background-size: 100% 100%, 48px 48px, 48px 48px;
+}
+
+img { max-width: 100%; display: block; }
+a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+a:hover { opacity: 0.78; }
+
+/* ============================================
+   SCROLLBAR
+   ============================================ */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--surface-3); border-radius: 3px; }
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes orb {
+    from { transform: translate(0, 0) scale(1); }
+    to   { transform: translate(25px, 18px) scale(1.06); }
+}
+@keyframes pulse {
+    0%, 100% { opacity: 1;  transform: scale(1); }
+    50%       { opacity: .5; transform: scale(.75); }
+}
+
+/* ============================================
+   LOGIN PAGE
+   ============================================ */
+body.login-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+    background: var(--bg);
+    background-image: none;
+    position: relative;
+    overflow: hidden;
+}
+
+body.login-page::before,
+body.login-page::after {
+    content: '';
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(90px);
+    animation: orb 9s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+body.login-page::before {
+    width: 500px; height: 500px;
+    background: var(--accent);
+    opacity: 0.08;
+    top: -180px; left: -120px;
+}
+body.login-page::after {
+    width: 420px; height: 420px;
+    background: #7c3aed;
+    opacity: 0.09;
+    bottom: -120px; right: -80px;
+    animation-delay: -4.5s;
+}
+
+.login-box {
+    background: var(--surface);
+    border: 1px solid var(--glass-border);
+    padding: 48px 44px;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: var(--shadow), 0 0 60px rgba(0,212,255,0.06);
+    position: relative;
+    z-index: 10;
+    animation: slideUp 0.5s cubic-bezier(.16,1,.3,1) both;
+}
+
+/* Glowing top line */
+.login-box::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 15%; right: 15%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    border-radius: 50%;
+}
+
+.login-logo {
+    text-align: center;
+    margin-bottom: 36px;
+}
+.login-logo .logo-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 68px; height: 68px;
+    background: var(--accent-dim);
+    border: 1px solid rgba(0,212,255,0.25);
+    border-radius: 18px;
+    font-size: 30px;
+    margin-bottom: 18px;
+    box-shadow: 0 0 28px rgba(0,212,255,0.14);
+}
+.login-logo h1 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -.4px;
+    margin-bottom: 5px;
+}
+.login-logo p { font-size: 13px; color: var(--text-2); }
+
+.login-hint {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 12px;
+    color: var(--text-3);
+    font-family: 'JetBrains Mono', monospace;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid var(--border);
+    padding: 9px 14px;
+    border-radius: var(--radius-sm);
+    letter-spacing: 0.03em;
+}
+
+@media (max-width: 480px) {
+    .login-box { padding: 36px 24px; }
+    .login-logo .logo-icon { width: 56px; height: 56px; font-size: 24px; }
+    .login-logo h1 { font-size: 19px; }
+}
+
+/* ============================================
+   NAVBAR
+   ============================================ */
+.navbar {
+    background: rgba(8,12,24,0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--nav-h);
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    /* Ensure no content bleeds under it */
+    isolation: isolate;
+}
+
+.navbar-brand {
+    color: var(--text);
+    font-weight: 700;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    letter-spacing: -.3px;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+.brand-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px; height: 34px;
+    background: var(--accent-dim);
+    border: 1px solid rgba(0,212,255,0.22);
+    border-radius: 9px;
+    font-size: 16px;
+    flex-shrink: 0;
+}
+.brand-dot {
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--accent);
+    animation: pulse 2.5s ease infinite;
+    flex-shrink: 0;
+}
+
+/* Desktop nav links */
+.navbar-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+.navbar-links a {
+    color: var(--text-2);
+    padding: 7px 13px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid transparent;
+    white-space: nowrap;
+    opacity: 1;
+}
+.navbar-links a:hover {
+    color: var(--text);
+    background: var(--glass);
+    border-color: var(--border);
+    opacity: 1;
+    text-decoration: none;
+}
+.navbar-links a.active {
+    color: var(--accent);
+    background: var(--accent-dim);
+    border-color: rgba(0,212,255,0.2);
+}
+.navbar-links .logout-link { color: var(--danger); margin-left: 6px; }
+.navbar-links .logout-link:hover {
+    background: var(--danger-dim);
+    border-color: rgba(255,77,106,0.2);
+    color: var(--danger);
+}
+
+/* Hamburger button — hidden on desktop */
+.nav-toggle {
+    display: none;
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text-2);
+    width: 38px; height: 38px;
+    cursor: pointer;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    flex-shrink: 0;
+    transition: border-color 0.2s;
+}
+.nav-toggle:hover { border-color: var(--accent); color: var(--accent); }
+.nav-toggle span {
+    display: block;
+    width: 18px; height: 2px;
+    background: currentColor;
+    border-radius: 2px;
+    transition: all 0.25s;
+}
+
+/* Mobile nav panel */
+.navbar-mobile {
+    display: none;
+    position: fixed;
+    top: var(--nav-h);
+    left: 0; right: 0;
+    background: rgba(10,14,26,0.97);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    z-index: 199;
+    padding: 12px 16px 16px;
+    animation: slideDown 0.2s ease both;
+}
+.navbar-mobile.open { display: block; }
+.navbar-mobile a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-2);
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 500;
+    border-bottom: 1px solid var(--border);
+    transition: all 0.15s;
+    opacity: 1;
+}
+.navbar-mobile a:last-child { border-bottom: none; }
+.navbar-mobile a:hover,
+.navbar-mobile a.active {
+    color: var(--accent);
+    background: var(--accent-dim);
+    text-decoration: none;
+}
+.navbar-mobile .mob-logout { color: var(--danger); }
+.navbar-mobile .mob-logout:hover { background: var(--danger-dim); color: var(--danger); }
+
+/* Responsive: show hamburger, hide desktop links */
+@media (max-width: 768px) {
+    .navbar { padding: 0 16px; }
+    .navbar-links { display: none; }
+    .nav-toggle { display: flex; }
+}
+
+/* ============================================
+   CONTAINER
+   ============================================ */
+.container {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 32px 24px 72px;
+}
+
+@media (max-width: 768px) { .container { padding: 24px 16px 60px; } }
+@media (max-width: 480px) { .container { padding: 18px 12px 52px; } }
+
+/* ============================================
+   PAGE HEADER
+   ============================================ */
+.page-header {
+    margin-bottom: 28px;
+    animation: fadeIn .4s ease both;
+}
+.page-header h2 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -.4px;
+    margin-bottom: 5px;
+    /* Removed ::after line — causes emoji overlap on mobile */
+}
+.page-header p { color: var(--text-2); font-size: 14px; }
+
+@media (max-width: 480px) {
+    .page-header h2 { font-size: 18px; }
+}
+
+/* ============================================
+   STAT CARDS
+   ============================================ */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+/* Tablet: 2 + 1 */
+@media (max-width: 900px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    /* Last card spans full width so it's centered */
+    .stats-grid .stat-card:last-child {
+        grid-column: 1 / -1;
+        max-width: 360px;
+        margin: 0 auto;
+        width: 100%;
+    }
+}
+
+/* Mobile: stack all */
+@media (max-width: 540px) {
+    .stats-grid { grid-template-columns: 1fr; }
+    .stats-grid .stat-card:last-child {
+        grid-column: auto;
+        max-width: none;
+        margin: 0;
+    }
+}
+
+.stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 22px 20px;
+    position: relative;
+    overflow: hidden;
+    transition: transform .25s, border-color .25s, box-shadow .25s;
+    animation: slideUp .5s cubic-bezier(.16,1,.3,1) both;
+    cursor: default;
+}
+.stat-card:nth-child(1) { animation-delay: .06s; }
+.stat-card:nth-child(2) { animation-delay: .12s; }
+.stat-card:nth-child(3) { animation-delay: .18s; }
+.stat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+
+/* Left accent bar */
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; bottom: 0;
+    width: 3px;
+}
+/* Corner glow blob */
+.stat-card::after {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 110px; height: 110px;
+    border-radius: 50%;
+    filter: blur(32px);
+    opacity: .1;
+    transition: opacity .3s;
+    pointer-events: none;
+}
+.stat-card:hover::after { opacity: .2; }
+
+.stat-total::before,    .stat-total::after    { background: var(--accent); }
+.stat-available::before,.stat-available::after { background: var(--success); }
+.stat-inuse::before,    .stat-inuse::after    { background: var(--warning); }
+
+.stat-total:hover    { border-color: rgba(0,212,255,0.22); }
+.stat-available:hover{ border-color: rgba(16,217,138,0.22); }
+.stat-inuse:hover    { border-color: rgba(245,158,11,0.22); }
+
+.stat-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: var(--text-2);
+    margin-bottom: 12px;
+}
+.stat-bottom {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+}
+.stat-value {
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: -2px;
+    line-height: 1;
+    font-family: 'JetBrains Mono', monospace;
+}
+.stat-total    .stat-value { color: var(--accent); }
+.stat-available .stat-value { color: var(--success); }
+.stat-inuse    .stat-value { color: var(--warning); }
+.stat-icon { font-size: 26px; opacity: .5; }
+
+@media (max-width: 480px) { .stat-value { font-size: 32px; } }
+
+/* ============================================
+   QUICK ACTIONS
+   ============================================ */
+.quick-actions {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px 22px;
+    margin-bottom: 22px;
+    animation: fadeIn .5s ease .2s both;
+}
+.quick-actions h3 {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: var(--text-2);
+    margin-bottom: 12px;
+}
+.action-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+@media (max-width: 480px) {
+    .action-buttons { flex-direction: column; }
+    .action-buttons .btn { width: 100%; }
+}
+
+/* ============================================
+   TWO-COLUMN LAYOUT
+   ============================================ */
+.two-col {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 18px;
+    margin-bottom: 22px;
+    align-items: start;
+}
+
+/* Tablet: side panel goes to a smaller fixed width */
+@media (max-width: 900px) {
+    .two-col {
+        grid-template-columns: 260px 1fr;
+    }
+}
+
+/* Below 768px: single column, side panel goes on top */
+@media (max-width: 768px) {
+    .two-col {
+        grid-template-columns: 1fr;
+    }
+    /* On assets.php: table (col-main) is first in DOM,
+       but form (col-side) should visually appear first on mobile too.
+       On assign.php: col-side is already first in DOM → no reorder needed. */
+}
+
+/* ============================================
+   CARD (Side panel)
+   ============================================ */
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    animation: slideUp .4s cubic-bezier(.16,1,.3,1) .08s both;
+}
+.card h3 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 18px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+/* ============================================
+   TABLE WRAPPER  ← fixes border-radius + overflow
+   ============================================ */
+.table-scroll {
+    width: 100%;
+    overflow-x: auto;              /* horizontal scroll on small screens */
+    -webkit-overflow-scrolling: touch;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+}
+
+/* Remove border from table itself — wrapper handles it */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+    min-width: 480px;              /* prevent cell squish; scroll instead */
+}
+
+/* Section / col-main headings above tables */
+.col-main > h3,
+.section > h3 {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    color: var(--text-2);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+thead tr {
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+}
+thead th {
+    text-align: left;
+    padding: 12px 16px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--text-2);
+    white-space: nowrap;
+}
+tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background .15s;
+}
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: rgba(0,212,255,0.03); }
+tbody td {
+    padding: 12px 16px;
+    font-size: 14px;
+    color: var(--text);
+    vertical-align: middle;
+    /* Prevent text from making columns absurdly wide */
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+tbody td:first-child {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text-3);
+    max-width: 60px;
+}
+/* Action column — don't clip buttons */
+tbody td:last-child {
+    white-space: nowrap;
+    overflow: visible;
+    max-width: none;
+}
+
+/* ============================================
+   SECTION
+   ============================================ */
+.section {
+    margin-top: 24px;
+    animation: fadeIn .4s ease .2s both;
+}
+
+/* ============================================
+   BADGES
+   ============================================ */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid;
+    white-space: nowrap;
+}
+.badge-available {
+    background: var(--success-dim);
+    color: var(--success);
+    border-color: rgba(16,217,138,0.2);
+}
+.badge-inuse {
+    background: var(--warning-dim);
+    color: var(--warning);
+    border-color: rgba(245,158,11,0.2);
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all .2s;
+    font-family: 'DM Sans', sans-serif;
+    letter-spacing: .01em;
+    white-space: nowrap;
+    line-height: 1.2;
+    text-decoration: none;
+}
+.btn:hover  { transform: translateY(-1px); text-decoration: none; }
+.btn:active { transform: scale(.97) translateY(0); }
+.btn-full   { width: 100%; }
+.btn-sm     { padding: 6px 12px; font-size: 12.5px; border-radius: 6px; }
+
+.btn-primary {
+    background: var(--accent);
+    color: #000;
+    border-color: var(--accent);
+    font-weight: 700;
+}
+.btn-primary:hover {
+    background: #2de0ff;
+    box-shadow: 0 0 18px var(--accent-glow);
+    color: #000;
+}
+
+.btn-secondary {
+    background: var(--glass);
+    color: var(--text);
+    border-color: var(--border);
+}
+.btn-secondary:hover {
+    background: var(--surface-2);
+    border-color: var(--text-2);
+    color: var(--text);
+}
+
+.btn-danger {
+    background: var(--danger-dim);
+    color: var(--danger);
+    border-color: rgba(255,77,106,0.2);
+}
+.btn-danger:hover {
+    background: rgba(255,77,106,0.22);
+    box-shadow: 0 0 12px rgba(255,77,106,0.12);
+}
+
+.btn-warning {
+    background: var(--warning-dim);
+    color: var(--warning);
+    border-color: rgba(245,158,11,0.2);
+}
+.btn-warning:hover {
+    background: rgba(245,158,11,0.22);
+    box-shadow: 0 0 12px rgba(245,158,11,0.12);
+}
+
+/* ============================================
+   FORM ELEMENTS
+   ============================================ */
+.form-group { margin-bottom: 16px; }
+
+.form-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--text-2);
+    margin-bottom: 7px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 11px 13px;
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    transition: border-color .2s, box-shadow .2s, background .2s;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+}
+.form-group input::placeholder { color: var(--text-3); }
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-dim);
+    background: var(--surface-2);
+}
+
+/* Custom select arrow */
+.form-group select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238494b0' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 13px center;
+    background-size: 12px;
+    background-color: var(--bg-2);
+    padding-right: 36px;
+    cursor: pointer;
+}
+.form-group select option { background: var(--surface); color: var(--text); }
+
+/* ============================================
+   ALERTS
+   ============================================ */
+.alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 13px 16px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 20px;
+    font-size: 14px;
+    font-weight: 500;
+    border: 1px solid;
+    animation: slideDown .3s ease both;
+    line-height: 1.5;
+    /* Allow text to wrap instead of overflow */
+    word-break: break-word;
+}
+.alert-success { background: var(--success-dim); color: var(--success); border-color: rgba(16,217,138,0.2); }
+.alert-error   { background: var(--danger-dim);  color: var(--danger);  border-color: rgba(255,77,106,0.2); }
+
+/* ============================================
+   EMPTY STATE
+   ============================================ */
+.empty-msg {
+    text-align: center;
+    padding: 36px 16px;
+    color: var(--text-2);
+    font-size: 14px;
+    line-height: 1.9;
+}
+.empty-msg a { color: var(--accent); }
+
+/* ============================================
+   MISC
+   ============================================ */
+.text-muted {
+    color: var(--text-3);
+    font-size: 12px;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+/* ============================================
+   ASSETS PAGE — Column ordering fix
+   On desktop: form LEFT (300px), table RIGHT
+   On mobile:  form stacks on top (natural order)
+   ============================================ */
+.two-col-assets {
+    grid-template-columns: 300px 1fr;
+}
+@media (max-width: 900px) {
+    .two-col-assets { grid-template-columns: 260px 1fr; }
+}
+@media (max-width: 768px) {
+    .two-col-assets { grid-template-columns: 1fr; }
+    /* form (.col-side) is first in DOM → naturally appears on top. Good. */
+}
